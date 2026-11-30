@@ -1,0 +1,131 @@
+/* Archivo variable (wdth 62–125, wght 100–900), SIL OFL 1.1. See fonts/OFL.txt. */
+@font-face {
+  font-family: Archivo;
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #1c1a17;
+  --cream: #f3f0e7;
+  --tagline: #cdc6b8;
+  --footer: #ebe6dc;
+  --rule: rgba(243, 240, 231, 0.16);
+  --pad-x: clamp(1.5rem, 5vw, 4.5rem);
+  /*
+    REMUDA at wght 800 and wdth 125, letter-spacing 0, default kerning.
+    The kerned advance is 5.737em, so the font-size fills the content width.
+    Cap height is 0.686em. The tagline margin is tuned so the ink gap
+    is about 0.23 of that cap height.
+  */
+  --wordmark-ems: 5.737;
+  --cap-em: 0.686;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--cream);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  padding: clamp(5.5rem, 22vh, 13rem) var(--pad-x) clamp(1.25rem, 2.8vh, 2.1rem);
+  font-family: Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 800;
+  font-size: calc(100cqw / var(--wordmark-ems));
+  line-height: 0.7;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+p {
+  margin: calc(100cqw * 0.185 * var(--cap-em) / var(--wordmark-ems)) 0 0;
+  max-width: 42em;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 400;
+  font-size: clamp(1rem, calc(100cqw * 0.135 / var(--wordmark-ems)), 1.85rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--tagline);
+}
+
+p span {
+  display: block;
+}
+
+@media (max-width: 540px) {
+  p {
+    text-wrap: balance;
+  }
+
+  p span {
+    display: inline;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: clamp(1.25rem, 2.4vw, 2rem);
+  row-gap: 0.35rem;
+  margin-top: clamp(1.75rem, 5vh, 3.5rem);
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(0.7rem, 1.6vh, 1rem);
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100, "wght" 400;
+  font-size: clamp(0.6875rem, calc(100cqw * 0.07 * var(--cap-em) / var(--wordmark-ems)), 0.8125rem);
+  letter-spacing: 0.045em;
+  color: var(--footer);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cream);
+}
+
+a:focus-visible {
+  outline: 1px solid var(--cream);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--cream);
+  color: var(--bg);
+}
