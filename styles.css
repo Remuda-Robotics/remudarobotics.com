@@ -10,11 +10,10 @@
 }
 
 :root {
-  --bg: #1c1a17;
-  --cream: #f3f0e7;
-  --tagline: #cdc6b8;
-  --footer: #ebe6dc;
-  --rule: rgba(243, 240, 231, 0.16);
+  --bg: #A8502A;
+  --text: #F6F2EA;
+  /* #F6F2EA at 26% keeps the old hairline's contrast on this lighter ground. */
+  --rule: rgba(246, 242, 234, 0.26);
   --pad-x: clamp(1.5rem, 5vw, 4.5rem);
   /*
     REMUDA at wght 800 and wdth 125, letter-spacing 0, default kerning.
@@ -32,7 +31,7 @@
 
 html {
   background: var(--bg);
-  color: var(--cream);
+  color: var(--text);
 }
 
 body {
@@ -77,7 +76,7 @@ p {
   font-size: clamp(1rem, calc(100cqw * 0.135 / var(--wordmark-ems)), 1.85rem);
   line-height: 1.35;
   letter-spacing: 0;
-  color: var(--tagline);
+  color: var(--text);
 }
 
 p span {
@@ -108,7 +107,7 @@ footer {
   font-variation-settings: "wdth" 100, "wght" 400;
   font-size: clamp(0.6875rem, calc(100cqw * 0.07 * var(--cap-em) / var(--wordmark-ems)), 0.8125rem);
   letter-spacing: 0.045em;
-  color: var(--footer);
+  color: var(--text);
 }
 
 a {
@@ -117,15 +116,15 @@ a {
 }
 
 a:hover {
-  color: var(--cream);
+  color: var(--text);
 }
 
 a:focus-visible {
-  outline: 1px solid var(--cream);
+  outline: 1px solid var(--text);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--cream);
+  background: var(--text);
   color: var(--bg);
 }
