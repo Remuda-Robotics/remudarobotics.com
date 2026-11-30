@@ -2,7 +2,7 @@
 
 Marketing landing page for [Remuda](https://remudarobotics.com).
 
-Static HTML and CSS. Archivo is self-hosted (Latin variable font, [SIL Open Font License](fonts/OFL.txt)).
+Static HTML and CSS. Archivo is self-hosted (Latin variable font, width and weight axes, [SIL Open Font License](fonts/OFL.txt)). The wordmark is ExtraBold at width 125%.
 
 ## Preview locally
 
